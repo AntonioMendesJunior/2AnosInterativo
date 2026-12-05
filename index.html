@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossa História - 2 Anos</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Fundo animado com corações/pétalas flutuando -->
+    <div id="particulas-container"></div>
+
+    <!-- Barra de Progresso no topo -->
+    <div class="progresso-wrapper" id="barra-topo" style="display: none;">
+        <span id="nivel-texto">Capítulo 1 de 4</span>
+        <div class="progresso-barra">
+            <div class="progresso-preenchimento" id="progresso-fill"></div>
+        </div>
+    </div>
+
+    <!-- TELA 0: INÍCIO / PORTA DE ENTRADA -->
+    <section class="tela ativa" id="tela-0">
+        <div class="card-central">
+            <div class="icone-pulsando">💌</div>
+            <span class="tag">2 Anos de Namoro</span>
+            <h1>Tenho algo guardado para ti</h1>
+            <p>Não é apenas um texto. É uma pequena viagem pelo que construímos. Toque no botão abaixo para começar.</p>
+            <button class="btn-principal" onclick="irParaTela(1)">Abrir nossa história ✨</button>
+        </div>
+    </section>
+
+    <!-- TELA 1: O TEMPO E O PRIMEIRO TOQUE -->
+    <section class="tela" id="tela-1">
+        <div class="card-central">
+            <h2>Capítulo 1: O Tempo</h2>
+            <p class="instrucao">Toque no coração abaixo para revelar quanto tempo já caminhamos juntos.</p>
+            
+            <div class="coracao-interativo" id="btn-coracao" onclick="revelarTempo()">
+                ❤️
+                <span>Toque em mim</span>
+            </div>
+
+            <div id="resultado-tempo" class="oculto">
+                <div class="contador-grid" id="contador-valores"></div>
+                <p class="frase-suave">"Mesmo quando os dias ficam difíceis, cada segundo vivido ao teu lado tem um valor enorme para mim."</p>
+                <button class="btn-principal" onclick="irParaTela(2)">Continuar jornada →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- TELA 2: BAÚ DE MEMÓRIAS (CLICAR PARA DESBLOQUEAR CADA FOTO) -->
+    <section class="tela" id="tela-2">
+        <div class="card-largo">
+            <h2>Capítulo 2: Nossas Memórias</h2>
+            <p class="instrucao">Toque em cada carta fechada para virar e revelar um momento nosso (<span id="contador-cartas">0</span>/4 descobertas).</p>
+
+            <div class="grid-cartas">
+                <!-- Carta 1 -->
+                <div class="carta-memoria" onclick="virarCarta(this, 0)">
+                    <div class="carta-interna">
+                        <div class="carta-frente">
+                            <span class="numero-carta">#1</span>
+                            <div class="icone-carta">🔒</div>
+                            <p>Toque para abrir</p>
+                        </div>
+                        <div class="carta-verso">
+                            <img src="fotos/foto1.jpeg" alt="Momento 1">
+                            <p>Djubi gr si boquinha❤️..</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carta 2 -->
+                <div class="carta-memoria" onclick="virarCarta(this, 1)">
+                    <div class="carta-interna">
+                        <div class="carta-frente">
+                            <span class="numero-carta">#2</span>
+                            <div class="icone-carta">🔒</div>
+                            <p>Toque para abrir</p>
+                        </div>
+                        <div class="carta-verso">
+                            <img src="fotos/ft2.jpeg" alt="Momento 2">
+                            <p>O teu sorriso continua sendo a minha melhor lembrança.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carta 3 -->
+                <div class="carta-memoria" onclick="virarCarta(this, 2)">
+                    <div class="carta-interna">
+                        <div class="carta-frente">
+                            <span class="numero-carta">#3</span>
+                            <div class="icone-carta">🔒</div>
+                            <p>Toque para abrir</p>
+                        </div>
+                        <div class="carta-verso">
+                            <img src="fotos/ft3.jpeg" alt="Momento 3">
+                            <p>My Princess😍.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carta 4 -->
+                <div class="carta-memoria" onclick="virarCarta(this, 3)">
+                    <div class="carta-interna">
+                        <div class="carta-frente">
+                            <span class="numero-carta">#4</span>
+                            <div class="icone-carta">🔒</div>
+                            <p>Toque para abrir</p>
+                        </div>
+                        <div class="carta-verso">
+                            <img src="fotos/ft4.jpeg" alt="Momento 4">
+                            <p>Dois anos de história que eu não troco por nada.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-principal oculto" id="btn-ir-tela-3" onclick="irParaTela(3)">Próximo passo →</button>
+        </div>
+    </section>
+
+    <!-- TELA 3: POTINHO DE MOTIVOS (CLICAR PARA TIRAR BILHETES) -->
+    <section class="tela" id="tela-3">
+        <div class="card-central">
+            <h2>Capítulo 3: O que eu admiro em ti</h2>
+            <p class="instrucao">Toque no frasco mágico para puxar um bilhete de cada vez.</p>
+
+            <div class="frasco-box" onclick="puxarBilhete()">
+                <div class="frasco-icone">🏺✨</div>
+                <small>Toque para tirar um bilhete</small>
+            </div>
+
+            <div class="bilhete-papel" id="bilhete-display">
+                <p id="texto-bilhete">Toque no frasco acima para ler o primeiro bilhete...</p>
+            </div>
+
+            <button class="btn-principal oculto" id="btn-ir-tela-4" onclick="irParaTela(4)">Abrir a última surpresa 💌</button>
+        </div>
+    </section>
+
+    <!-- TELA 4: O ENVELOPE FINAL (CARTA ABERTA) -->
+    <section class="tela" id="tela-4">
+        <div class="card-central">
+            <h2>Capítulo Final: Para Você</h2>
+            <p class="instrucao" id="instrucao-envelope">Toque no lacre do envelope para abrir a carta.</p>
+
+            <div class="envelope-wrapper" id="envelope" onclick="abrirEnvelope()">
+                <div class="envelope-tampa"></div>
+                <div class="envelope-corpo"></div>
+                <div class="selo-coracao">❤️</div>
+            </div>
+
+            <div class="carta-final oculto" id="carta-final-texto">
+                <h3>Dois anos de nós...</h3>
+                <p>
+                    Eu sei que o momento atual não está fácil e que temos nossas dificuldades. Não fiz isso para fingir que não existem problemas, mas porque completar dois anos ao teu lado é muito importante my girl.
+                </p>
+                <p>
+                    Mesmo nos dias difíceis, o meu carinho(as vezes despercebido) e o meu respeito por tudo o que vivemos continuam aqui. Quero que tenhamos calma, diálogo e paz para cuidar do que construímos.
+                </p>
+                <p class="assinatura-final">Com todo o meu carinho,<br><strong>Junny</strong></p>
+
+                <button class="btn-secundario" onclick="chuvaDeCoracoes()">Mandam gr beijo kkk😁❤️(Clique aqui)</button>
+                <p id="msg-abraco" class="oculto" style="margin-top: 12px; color: #a84a5c; font-weight: 500;">Beijo enviado. Feliz 2 anos para nós. ❤️</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Áudio de fundo (coloque musica.mp3 na pasta do projeto) -->
+    <audio id="musica-fundo" src="musica.mp4" loop preload="auto"></audio>
+
+    <!-- Botão discreto para pausar/tocar a música -->
+    <button id="btn-musica" class="btn-musica oculto" onclick="alternarMusica()" title="Música de fundo">
+        🔊 Música ligada
+    </button>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
